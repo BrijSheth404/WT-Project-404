@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Gallery — FashionHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <style>
+    /* Navbar */
+    .navbar {
+      background-color: #0d1117;
+    }
+    .navbar a {
+      color: white !important;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .navbar a:hover {
+      color: #ffc107 !important;
+    }
+
+    /* Gallery */
+    .gallery img {
+      width: 100%;
+      height: auto;
+      max-height: 350px;
+      object-fit: contain;
+      border-radius: 10px;
+      background-color: #f8f9fa;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      padding: 5px;
+    }
+
+    .gallery img:hover {
+      transform: scale(1.04);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    /* Section Title */
+    h2 {
+      font-weight: 700;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #0d1117;
+      color: white;
+      padding: 15px 0;
+      text-align: center;
+      font-size: 0.9rem;
+      margin-top: 50px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand text-white fw-bold" href="index.html">FashionHub</a>
+      <div class="ms-auto d-flex gap-3">
+        <a class="nav-link" href="men.html">Men</a>
+        <a class="nav-link" href="women.html">Women</a>
+        <a class="nav-link" href="kids.html">Kids</a>
+        <a class="nav-link active" href="gallery.html">Gallery</a>
+        <a class="nav-link" href="about.html">About</a>
+        <a class="nav-link" href="contact.html">Contact</a>
+        <a class="btn btn-warning btn-pill" href="cart.html">🛒 Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Gallery Section -->
+  <section class="container py-5">
+    <h2 class="text-center mb-4">FashionHub Lookbook</h2>
+    <p class="text-center mb-5">Explore our latest fashion collections and trending looks captured from around the world.</p>
+
+    <div class="row g-4 gallery">
+      <div class="col-md-4"><img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNGXmVmKMupNca5NrMEckYMcfWBcf1KI8tRw&s" alt="Gallery 1"></div>
+      <div class="col-md-4"><img src="https://assets.ajio.com/medias/sys_master/root/20240507/mdc0/663a557116fd2c6e6af0ef6f/-473Wx593H-467293008-brown-MODEL.jpg" alt="Gallery 2"></div>
+      <div class="col-md-4"><img src="https://img.freepik.com/premium-photo/cool-fashion-casual-men-outfit-wooden-table_93675-18917.jpg?w=360" alt="Gallery 3"></div>
+      <div class="col-md-4"><img src="https://static.nextdirect.com/resource/blob/998114/c087b788cdabef39d18a6bb72c8bf4b1/date-hero-mens-mb-data.jpg" alt="Gallery 4"></div>
+      <div class="col-md-4"><img src="https://image.hm.com/assets/hm/43/3d/433ded3ed3a82cc433ff41c7761820020bf88637.jpg?imwidth=2160" alt="Gallery 5"></div>
+      <div class="col-md-4"><img src="https://i.etsystatic.com/13528310/r/il/832254/3336559647/il_fullxfull.3336559647_6xbk.jpg" alt="Gallery 6"></div>
+      <div class="col-md-4"><img src="https://i.pinimg.com/736x/6d/6c/9f/6d6c9f3d492b795b9eb49ee3834fc438.jpg" alt="Gallery 7"></div>
+      <div class="col-md-4"><img src="https://i.pinimg.com/736x/52/53/8a/52538a2dcb73280bd3f4faadf4fcdba3.jpg" alt="Gallery 8"></div>
+      <div class="col-md-4"><img src="https://suvidhafashion.com/cdn/shop/files/BENAZIR--1.jpg?v=1740824460&width=500" alt="Gallery 9"></div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container d-flex justify-content-between align-items-center flex-wrap text-center">
+      <div>© 2025 FashionHub</div>
+      <div style="font-size:0.9rem; color:#9ca3af;">
+        Name: Brij Sheth · Class: EV4 · Enrollment No: 92400120404 · Subject: Web Technology
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Admin Dashboard — FashionHub</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    body {
+      background-color: #f8f9fa;
+      font-family: 'Poppins', sans-serif;
+    }
+    .navbar {
+      background-color: #212529;
+    }
+    .navbar-brand {
+      color: #fff !important;
+      font-weight: 600;
+    }
+    .sidebar {
+      width: 250px;
+      background-color: #343a40;
+      color: #fff;
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      padding-top: 70px;
+    }
+    .sidebar a {
+      color: #adb5bd;
+      display: block;
+      padding: 12px 20px;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+    .sidebar a:hover {
+      background-color: #495057;
+      color: #fff;
+    }
+    .content {
+      margin-left: 270px;
+      padding: 30px;
+    }
+    .btn-view-site {
+      background-color: #ffc107;
+      color: #000;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .btn-view-site:hover {
+      background-color: #ffcd39;
+    }
+    .card {
+      border-radius: 12px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+      transition: 0.3s;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navbar -->
+  <nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container-fluid">
+      <a class="navbar-brand ms-3" href="#">FashionHub Admin</a>
+      <div class="ms-auto me-3">
+        <a href="index.html" class="btn-view-site">🌐 View Website</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Sidebar -->
+  <div class="sidebar">
+    <a href="#dashboard" class="active">📊 Dashboard</a>
+    <a href="#products">👕 Manage Products</a>
+    <a href="#orders">📦 Orders</a>
+    <a href="#users">👤 Users</a>
+    <a href="#reports">📈 Reports</a>
+    <a href="admin-login.html" class="text-danger mt-3 d-block">🚪 Logout</a>
+  </div>
+
+  <!-- Main Content -->
+  <div class="content">
+    <section id="dashboard">
+      <h2 class="fw-bold mb-4">Admin Dashboard</h2>
+      <div class="row g-4">
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Total Products</h5>
+            <p class="display-6 fw-bold text-primary">120</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Total Orders</h5>
+            <p class="display-6 fw-bold text-success">45</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Total Users</h5>
+            <p class="display-6 fw-bold text-warning">78</p>
+          </div>
+        </div>
+        <div class="col-md-3">
+          <div class="card p-3 text-center">
+            <h5>Revenue (₹)</h5>
+            <p class="display-6 fw-bold text-danger">89,400</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <hr class="my-5">
+
+    <section id="products">
+      <h3 class="fw-semibold mb-3">Manage Products</h3>
+      <p>View, add, or remove products from your store inventory.</p>
+      <button class="btn btn-primary">+ Add Product</button>
+      <table class="table table-striped mt-3">
+        <thead class="table-dark">
+          <tr>
+            <th>ID</th>
+            <th>Product</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1</td><td>Classic Blue Shirt</td><td>₹1299</td><td>30</td><td><button class="btn btn-danger btn-sm">Delete</button></td></tr>
+          <tr><td>2</td><td>Leather Jacket</td><td>₹3499</td><td>15</td><td><button class="btn btn-danger btn-sm">Delete</button></td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="my-5">
+
+    <section id="orders">
+      <h3 class="fw-semibold mb-3">Orders</h3>
+      <p>Track and manage recent customer orders.</p>
+      <table class="table table-hover mt-3">
+        <thead class="table-dark">
+          <tr><th>Order ID</th><th>Customer</th><th>Status</th><th>Amount</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>#A102</td><td>Riya Patel</td><td><span class="badge bg-success">Delivered</span></td><td>₹2499</td></tr>
+          <tr><td>#A103</td><td>Raj Mehta</td><td><span class="badge bg-warning">Pending</span></td><td>₹1399</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <hr class="my-5">
+
+    <section id="users">
+      <h3 class="fw-semibold mb-3">Users</h3>
+      <p>Manage customer accounts and access levels.</p>
+      <ul class="list-group mt-3">
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          Riya Patel <span class="badge bg-primary">Customer</span>
+        </li>
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          Raj Mehta <span class="badge bg-primary">Customer</span>
+        </li>
+      </ul>
+    </section>
+
+    <hr class="my-5">
+
+    <section id="reports">
+      <h3 class="fw-semibold mb-3">Reports</h3>
+      <p>View monthly sales performance and growth trends.</p>
+      <div class="alert alert-info">Reports will be available soon!</div>
+    </section>
+  </div>
+
+  <footer class="text-center py-3 mt-5" style="background:#212529; color:#adb5bd;">
+    © 2025 FashionHub Admin Panel
+  </footer>
+
+</body>
+</html>

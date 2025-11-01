@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FashionHub — Checkout</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">FashionHub</a>
+      <div class="ms-auto">
+        <a class="btn btn-warning btn-pill" href="cart.html">🛒 Cart (<span id="cart-count-checkout">0</span>)</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container py-5">
+    <h2 class="mb-4">Checkout</h2>
+
+    <div class="row">
+      <div class="col-md-6 mb-4">
+        <div class="card p-3">
+          <h5>Shipping & Payment</h5>
+          <form id="checkoutForm">
+            <div class="mb-2">
+              <label class="form-label">Full name</label>
+              <input id="cust-name" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Phone</label>
+              <input id="cust-phone" class="form-control" required>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Address</label>
+              <textarea id="cust-address" class="form-control" rows="3" required></textarea>
+            </div>
+            <div class="mb-2">
+              <label class="form-label">Payment Method</label>
+              <select id="cust-payment" class="form-select" required>
+                <option value="UPI">UPI</option>
+                <option value="Card">Credit/Debit Card</option>
+                <option value="COD">Cash on Delivery</option>
+              </select>
+            </div>
+
+            <div id="payment-details" class="mb-3"></div>
+
+            <div class="text-end">
+              <button type="submit" class="btn btn-primary">Confirm & Pay</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card p-3">
+          <h5>Order Summary</h5>
+          <div id="order-items" class="mb-3"></div>
+          <div id="order-totals"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <div class="container d-flex justify-content-between align-items-center">
+      <div>© 2025 FashionHub</div>
+      <div style="font-size:0.9rem; color:#9ca3af;">
+        Name: Brij Sheth · Class: EV4 · Enrollment No: 92400120404 · Subject: Web Technology
+      </div>
+    </div>
+  </footer>
+
+<script src="script.js"></script>
+<script>
+(function(){
+  const SHIPPING = 50;
+  const STORAGE_KEY = 'fashionhub_cart';
+  const BUY_NOW_KEY = 'fashionhub_buy_now';
+
+  function readCart(){ try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch(e){ return []; } }
+  function getBuyNow(){ try { return JSON.parse(localStorage.getItem(BUY_NOW_KEY) || '[]'); } catch(e){ return []; } }
+  function clearBuyNow(){ localStorage.removeItem(BUY_NOW_KEY); }
+
+  const buyNow = getBuyNow();
+  const cart = readCart();
+  const orderItems = (buyNow && buyNow.length) ? buyNow : cart;
+
+  function renderOrder(){
+    const container = document.getElementById('order-items');
+    if(!orderItems.length){ container.innerHTML = '<div>Your cart is empty. <a href="index.html">Shop now</a></div>'; document.getElementById('order-totals').innerHTML=''; return; }
+    container.innerHTML = orderItems.map(i=>{
+      return `<div class="d-flex justify-content-between align-items-center mb-2">
+        <div style="max-width:70%;">
+          <div><strong>${i.name}</strong> <small class="text-muted">(${i.size}) x ${i.qty}</small></div>
+          <div class="small text-muted">₹${i.price} each</div>
+        </div>
+        <div><img src="${i.img}" style="width:72px;height:72px;object-fit:cover;border-radius:8px" onerror="this.src='https://via.placeholder.com/72x72?text=No+Image'"></div>
+      </div>`;
+    }).join('');
+    const subtotal = orderItems.reduce((s,i)=>s + (i.price * i.qty), 0);
+    const total = subtotal + SHIPPING;
+    document.getElementById('order-totals').innerHTML = `
+      <hr>
+      <div class="d-flex justify-content-between"><div>Subtotal</div><div>₹${subtotal}</div></div>
+      <div class="d-flex justify-content-between"><div>Shipping</div><div>₹${SHIPPING}</div></div>
+      <div class="d-flex justify-content-between fw-bold mt-2"><div>Total</div><div>₹${total}</div></div>
+    `;
+    updateCartCount();
+  }
+  renderOrder();
+
+  // payment fields
+  const paymentSelect = document.getElementById('cust-payment');
+  const paymentDetails = document.getElementById('payment-details');
+  paymentSelect.addEventListener('change', handlePaymentFields);
+  function handlePaymentFields(){
+    const sel = paymentSelect.value;
+    paymentDetails.innerHTML = '';
+    if(sel === 'UPI'){
+      paymentDetails.innerHTML = `<label class="form-label">UPI ID</label><input id="field-upi" class="form-control" placeholder="name@bank" required>`;
+    } else if(sel === 'Card'){
+      paymentDetails.innerHTML = `<label class="form-label">Card Number</label><input id="field-card" class="form-control mb-2" placeholder="1234 5678 9012 3456" required>
+        <div class="d-flex gap-2"><input id="field-exp" placeholder="MM/YY" class="form-control" required><input id="field-cvv" placeholder="CVV" class="form-control" required></div>`;
+    } else {
+      paymentDetails.innerHTML = `<div class="alert alert-info py-2">You will pay at delivery.</div>`;
+    }
+  }
+  handlePaymentFields();
+
+  document.getElementById('checkoutForm').addEventListener('submit', function(ev){
+    ev.preventDefault();
+    const name = document.getElementById('cust-name').value.trim();
+    const phone = document.getElementById('cust-phone').value.trim();
+    const address = document.getElementById('cust-address').value.trim();
+    if(!name || !phone || !address) return alert('Please fill all details');
+
+    const method = paymentSelect.value;
+    if(method === 'UPI'){
+      const upi = document.getElementById('field-upi')?.value?.trim();
+      if(!upi) return alert('Enter UPI ID');
+    } else if(method === 'Card'){
+      const card = document.getElementById('field-card')?.value?.trim();
+      const exp = document.getElementById('field-exp')?.value?.trim();
+      const cvv = document.getElementById('field-cvv')?.value?.trim();
+      if(!card || !exp || !cvv) return alert('Enter card details');
+    }
+
+    const subtotal = orderItems.reduce((s,i)=>s + (i.price * i.qty), 0);
+    const total = subtotal + SHIPPING;
+
+    alert(`Payment successful!\nThank you ${name}.\nAmount charged: ₹${total}\nYour order will be delivered to:\n${address}`);
+
+    // clear cart if checkout used cart; clear buyNow if buyNow used
+    if(buyNow && buyNow.length){
+      clearBuyNow();
+    } else {
+      localStorage.removeItem(STORAGE_KEY);
+      window.dispatchEvent(new Event('storage'));
+    }
+    window.location.href = 'index.html';
+  });
+
+})();
+</script>
+</body>
+</html>
